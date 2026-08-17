@@ -14,6 +14,11 @@ const FIELDS = [
     value: profile.linkedinLabel,
     href: profile.linkedin,
   },
+  {
+    flag: "--github",
+    value: profile.githubLabel,
+    href: profile.github,
+  },
 ];
 
 export default function Contact() {

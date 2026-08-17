@@ -6,6 +6,8 @@ export const profile = {
   phone: "+91 9740700567",
   linkedin: "https://www.linkedin.com/in/ayush-kumar-64243a1ab/",
   linkedinLabel: "linkedin.com/in/ayush-kumar",
+  github: "https://github.com/A-K0DER",
+  githubLabel: "github.com/A-K0DER",
   summary:
     "Software engineer with 4+ years building distributed systems at scale. Most recently led Mrsool's search migration from Algolia to in-house Elasticsearch, saving ~$200K/year and lifting conversion 8-10%. Strongest in Go, Ruby on Rails, and search/data infrastructure.",
   focus: ["distributed systems", "search infra", "Go", "Elasticsearch", "Redis", "Kafka"],
