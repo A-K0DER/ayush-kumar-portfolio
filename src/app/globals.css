@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0e14;
+  --bg-raised: #10141d;
+  --panel: #131826;
+  --border: #232a3a;
+  --border-soft: #1a2030;
+  --fg: #e6e8ee;
+  --fg-muted: #8b93a7;
+  --fg-dim: #5b6478;
+  --amber: #ff8a3d;
+  --amber-dim: #a35a2a;
+  --teal: #5fd4d0;
+  --teal-dim: #3d8a87;
+  --green: #6ee7a8;
+  --red: #ff6b6b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-dim: var(--fg-dim);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 138, 61, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(95, 212, 208, 0.05), transparent);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--bg);
+}
+
+/* blinking terminal cursor */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.cursor-blink::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 0.15em;
+  background: var(--amber);
+  vertical-align: -0.15em;
+  animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink::after {
+    animation: none;
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: fade-up 0.5s ease-out both;
+}
